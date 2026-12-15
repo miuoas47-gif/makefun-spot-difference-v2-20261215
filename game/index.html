@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Tales — Spot the Difference</title>
+<meta name="description" content="Five hand-painted twin pictures. Find every difference between them.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Tales</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <nav id="sceneTabs" aria-label="Choose a scene"></nav>
+    <div class="top-actions">
+      <button id="soundBtn" class="icon-btn" type="button" aria-pressed="true" title="Sound on/off (M)">♪</button>
+      <button id="pauseBtn" class="icon-btn" type="button" title="Pause (P)">❚❚</button>
+      <button id="restartBtn" class="icon-btn" type="button" title="Restart scene (R)">↻</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-live="polite">
+    <div class="hud-card scene-card">
+      <span class="hud-label" id="sceneKicker">Scene 1 of 5</span>
+      <strong id="sceneName">Harbor Dawn</strong>
+      <span id="sceneBlurb"></span>
+    </div>
+    <div class="hud-card big-count">
+      <span class="hud-label">Found</span>
+      <strong><span id="foundCount">0</span><span class="of"> / </span><span id="totalCount">10</span></strong>
+      <span id="remainingText">10 still hiding</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <strong id="timer">0:00</strong>
+      <span id="bestText">best —</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="score">0</strong>
+      <span id="streakText">streak ×1</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Mistakes</span>
+      <strong id="mistakes">0</strong>
+      <span>−25 pts each</span>
+    </div>
+    <button id="hintBtn" class="hint-btn" type="button">
+      <span class="hud-label">Hint</span>
+      <strong id="hintCount">3 left</strong>
+      <span>press H · −60 pts</span>
+    </button>
+  </section>
+
+  <div id="progressWrap" aria-hidden="true"><div id="progressBar"></div></div>
+  <p id="message" role="status">Click either picture where they differ. Every find rings both twins.</p>
+
+  <main id="stage">
+    <figure class="panel" id="panelLeft">
+      <figcaption><span class="dot original"></span> Original</figcaption>
+      <canvas id="canvasLeft" width="640" height="480" tabindex="0"
+        aria-label="Original picture. Use arrow keys to move the magnifier and Enter to guess."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel" id="panelRight">
+      <figcaption><span class="dot twin"></span> The twin</figcaption>
+      <canvas id="canvasRight" width="640" height="480" tabindex="0"
+        aria-label="Twin picture with hidden differences. Use arrow keys to move the magnifier and Enter to guess."></canvas>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <p id="overlayKicker">Scene complete</p>
+        <h2 id="overlayTitle">Every difference found!</h2>
+        <p id="overlayBody"></p>
+        <div id="overlayStars" aria-hidden="true"></div>
+        <div class="overlay-actions">
+          <button id="overlayPrimary" type="button">Next scene →</button>
+          <button id="overlaySecondary" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="help">
+    <span><kbd>Click</kbd> either picture</span>
+    <span><kbd>←↑↓→</kbd> / <kbd>WASD</kbd> move magnifier</span>
+    <span><kbd>Enter</kbd> guess</span>
+    <span><kbd>Tab</kbd> switch picture</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>P</kbd> pause</span>
+    <span><kbd>R</kbd> restart</span>
+    <span><kbd>1–5</kbd> scenes</span>
+    <span><kbd>M</kbd> sound</span>
+  </footer>
+</div>
+<script src="src/paint.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
